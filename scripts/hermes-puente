@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+. ./scripts/uv-local.sh
+case "${1:-}" in
+    proyectos|indicadores|validar|consultar|generar) exec "$UV_EXE" run --no-sync ingenieria "$@" ;;
+    *) printf '%s\n' 'Operaciones: proyectos, indicadores, validar, consultar, generar.' >&2; exit 2 ;;
+esac

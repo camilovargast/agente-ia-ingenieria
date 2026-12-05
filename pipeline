@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+. ./scripts/uv-local.sh
+"$UV_EXE" sync --locked
+"$UV_EXE" run --no-sync ruff check ingenieria scripts tests
+"$UV_EXE" run --no-sync ruff format --check ingenieria scripts tests
+"$UV_EXE" run --no-sync pytest -q --cov=ingenieria --cov-fail-under=80 --cov-report=term --cov-report=xml:build/coverage.xml
+"$UV_EXE" run --no-sync python scripts/generar_docs.py --check
+"$UV_EXE" run --no-sync radon cc -j ingenieria > build/complejidad.json
+"$UV_EXE" run --no-sync radon mi -j ingenieria > build/mantenibilidad.json
+node --check ingenieria/static/app.js
+OPENSPEC_TELEMETRY=0 npm exec --yes --package=@fission-ai/openspec@2.3.0 -- openspec validate --all --strict
+"$UV_EXE" build --no-build-isolation --out-dir dist
+stage=$(mktemp -d "${TMPDIR:-/tmp}/ingenieria-deploy.XXXXXX")
+UV_PROJECT_ENVIRONMENT="$stage/.venv" "$UV_EXE" sync --locked --no-dev --no-install-project
+"$UV_EXE" pip install --python "$stage/.venv/bin/python" --no-deps dist/asistente_ciclo_vida-1.0.0-py3-none-any.whl
+if [ "${1:-}" = "--servir" ]; then
+    export INGENIERIA_DATA="${INGENIERIA_DATA:-$PWD/data}"
+    cd "$stage"
+    exec .venv/bin/ingenieria servir --port "${PORT:-8000}"
+fi
+INGENIERIA_DATA="$stage/data" "$UV_EXE" run --no-sync python scripts/smoke.py "$stage/.venv/bin/ingenieria" "${SMOKE_PORT:-18765}"

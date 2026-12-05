@@ -1,0 +1,9 @@
+id|sprint|titulo|etiqueta|requisitos|aceptacion
+P6-01|Sprint 1 · Contexto|Definir y trazar el levantamiento v2|especificacion|RF-CTX-01–05|Los 38 identificadores v2 aparecen en OpenSpec y en la matriz.
+P6-02|Sprint 1 · Contexto|Implementar ingesta, origen y persistencia|funcionalidad|RF-ING-01–05 RF-CTX-01–05|Se conservan los cuatro formatos con sus huellas, versiones y orígenes.
+P6-03|Sprint 2 · Ciclo de vida|Implementar propuestas, revisión y decisión humana|funcionalidad|RF-ING-06 RF-GEN-01–04 RF-APR-01–02|El proyecto se puede generar y revisar por fases.
+P6-04|Sprint 2 · Ciclo de vida|Validar INCOSE, SHACL y artefactos estándar|calidad|RF-VAL-01–06|Las incidencias identifican los artefactos, reglas y fragmentos.
+P6-05|Sprint 3 · Hilo digital|Construir indicadores, impacto y exportación|funcionalidad|RF-TRZ-01–04 RF-INT-02–03|La matriz relaciona aprobados y los cambios marcan vecinos directos.
+P6-06|Sprint 3 · Hilo digital|Integrar Copilot y ejecutar una sesión de Hermes|integracion|RF-INT-01 RNF-PRI-01–02|Se genera una propuesta real con Copilot y Hermes consulta el 75 % precargado.
+P6-07|Sprint 4 · Entrega|Construir, verificar y empaquetar desde un entorno limpio|devops|RNF-REN-01–02 RNF-USA-01 RNF-MNT-01|La pipeline instala el wheel, genera documentación y alcanza el 80 % de cobertura de código.
+P6-08|Sprint 4 · Entrega|Medir defectos y tiempos con los tres enfoques|calidad|RNF-CAL-01–02|Se registra evidencia cronometrada con fuentes iguales y revisión experta.
