@@ -1,4 +1,5 @@
 import argparse
+import ast
 import csv
 import html
 import json
@@ -21,19 +22,27 @@ CAPACITIES = {
 
 
 def load_requirements():
+    tests = {
+        node.name: path.relative_to(ROOT).as_posix()
+        for path in sorted((ROOT / "tests").glob("test_*.py"))
+        for node in ast.parse(path.read_text(encoding="utf-8")).body
+        if isinstance(node, ast.FunctionDef) and node.name.startswith("test_")
+    }
     with (ROOT / "docs/requisitos_v2.csv").open(encoding="utf-8", newline="") as handle:
         requirements = list(csv.DictReader(handle, delimiter="|"))
     assert len(requirements) == len({row["id"] for row in requirements}) == 38
     for row in requirements:
         assert (ROOT / row["componente"]).is_file(), row["id"]
         assert (ROOT / f"docs/adr-{row['adr']}.md").is_file(), row["id"]
+        row["enlaces_verificacion"] = []
         for name in row["verificacion"].split(", "):
             if name.startswith("test_"):
-                assert any(
-                    f"def {name}(" in file.read_text() for file in (ROOT / "tests").glob("test_*.py")
-                ), name
+                assert name in tests, name
+                path = tests[name]
             else:
                 assert (ROOT / name).is_file(), name
+                path = name
+            row["enlaces_verificacion"].append(f"[{name}](../{path})")
     return requirements
 
 
@@ -77,8 +86,13 @@ def markdown(requirements):
         "| --- | --- | --- | --- | --- | --- | --- |",
     ]
     for row in requirements:
+        spec = f"../openspec/specs/{row['capacidad']}/spec.md#requirement-{row['id'].lower()}"
+        verification = ", ".join(row["enlaces_verificacion"])
+        component = row["componente"]
+        adr = row["adr"]
         lines.append(
-            f"| {row['id']} | {row['requisito']} | {row['verificacion']} | [{row['componente']}](../{row['componente']}) | [ADR-{row['adr']}](adr-{row['adr']}.md) | {row['evidencia']} | {row['pagina']} |"
+            f"| [{row['id']}]({spec}) | {row['requisito']} | {verification} | "
+            f"[{component}](../{component}) | [ADR-{adr}](adr-{adr}.md) | {row['evidencia']} | {row['pagina']} |"
         )
     return "\n".join(lines) + "\n"
 

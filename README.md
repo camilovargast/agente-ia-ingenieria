@@ -21,7 +21,7 @@ Con Docker Compose instalado también se puede ejecutar `docker compose up --bui
 - Aprobar, rechazar, editar y consultar versiones. Revisar reglas INCOSE, validación estructural SHACL, duplicados, contradicciones y sintaxis.
 - Navegar por la matriz necesidad → requisito → arquitectura y prueba. Ver el impacto directo de cambios y exportar Markdown, CSV, modelos y escenarios.
 
-Sigue el [guion de defensa](docs/defensa.md). La prueba corta consiste en aprobar `ARQ-004` y `PRU-004`, lo que lleva el indicador inicial de cadenas completas del 75 % al 100 %.
+Consulta la [presentación de 10 diapositivas](docs/presentacion-proyecto-6.pptx) y el [guion de defensa](docs/defensa.md). La prueba corta consiste en aprobar `ARQ-004` y `PRU-004`, lo que lleva el indicador inicial de cadenas completas del 75 % al 100 %.
 
 ## Generación con IA y Hermes
 
@@ -50,7 +50,7 @@ Con `uv`, Node.js 22+ y npm, un comando comprueba especificaciones OpenSpec, for
 ./pipeline
 ```
 
-`./pipeline --servir` deja en ejecución la instalación construida. Los informes aparecen en `build/`, y el wheel y código fuente en `dist/`. `./entrega GRUPO_6-35-58` genera `dist/GRUPO_6-35-58.tgz` desde un repositorio limpio, con todo el historial local. GitHub Actions repite la verificación y añade el chequeo del contenedor.
+`./pipeline --servir` deja en ejecución la instalación construida. Los informes aparecen en `build/`, y el wheel y código fuente en `dist/`. `./entrega GRUPO_6-35-58` genera `dist/GRUPO_6-35-58.tgz` desde un repositorio limpio, con todo el historial local. El flujo de GitHub Actions está configurado para repetir la verificación y comprobar el contenedor. Consulta la [auditoría de la consigna](docs/auditoria-proyecto-final.md) para ver la evidencia disponible y los pasos de validación remota.
 
 | Documento | Contenido |
 | --- | --- |
@@ -58,5 +58,6 @@ Con `uv`, Node.js 22+ y npm, un comando comprueba especificaciones OpenSpec, for
 | [Arquitectura y diseño](docs/diseno.md) | Componentes, modelo del contexto, estándares y ADR |
 | [Proceso](docs/proceso.md) | Sprints, backlog, ramas y CI/CD |
 | [Evaluación](docs/evaluacion.md) | Protocolo para medir la mejora de calidad y tiempo, y evidencia reproducida |
+| [Auditoría de la consigna](docs/auditoria-proyecto-final.md) | Resultado criterio por criterio y evidencia pendiente |
 
 La hipótesis del 40 % de reducción de defectos y la comparación de tiempos se verifican con el experimento descrito en la evaluación. La cobertura de trazabilidad y los umbrales de rendimiento tienen casos automáticos. La consigna y el levantamiento corresponden a `PROYECTO_FINAL.pdf` (§4–9 y propuesta 6) y `PRACTICA_T1_CONSOLIDADO_GRUPO_6-35-58.pdf` (§3.6).
