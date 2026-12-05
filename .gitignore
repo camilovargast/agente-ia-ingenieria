@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.coverage
+.coverage.*
+build/
+dist/
+data/
+.env
+.DS_Store
+*.tgz
