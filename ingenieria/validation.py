@@ -90,10 +90,11 @@ def syntax_errors(kind, text):
         except CompositeParserException as error:
             return [str(error)]
         for child in feature.get("children", []):
-            steps = (child.get("scenario") or {}).get("steps", [])
-            keywords = {step["keyword"].strip() for step in steps}
-            if {GIVEN, WHEN, THEN} <= keywords:
-                return []
+            for entry in child.get("rule", {}).get("children", [child]):
+                steps = (entry.get("scenario") or {}).get("steps", [])
+                keywords = {step["keyword"].strip() for step in steps}
+                if {GIVEN, WHEN, THEN} <= keywords:
+                    return []
         return ["Incluye al menos un escenario con Dado, Cuando y Entonces."]
     return []
 

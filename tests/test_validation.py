@@ -82,3 +82,15 @@ def test_independent_parsers_reject_invalid_artefacts():
     assert validation.syntax_errors(
         "Prueba", "# language: es\nCaracterística: Ejemplo\n  Escenario: vacío"
     )
+
+
+def test_gherkin_accepts_a_scenario_within_a_rule():
+    body = """# language: es
+Característica: Alta de salas
+  Regla: El código de la sala es único
+    Escenario: Alta con un código existente
+      Dado que la sala S-101 ya existe
+      Cuando se solicita otra alta con el código S-101
+      Entonces el sistema rechaza el alta
+"""
+    assert validation.syntax_errors("Prueba", body) == []

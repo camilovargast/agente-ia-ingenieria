@@ -7,3 +7,11 @@ else
     printf '%s\n' 'Se requiere uv: https://docs.astral.sh/uv/getting-started/installation/' >&2
     exit 1
 fi
+
+
+sync_runtime() {
+    if [ -n "${COPILOT_GITHUB_TOKEN:-}" ]; then
+        set -- --extra copilot "$@"
+    fi
+    "$UV_EXE" sync --locked --no-dev "$@"
+}

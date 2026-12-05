@@ -11,10 +11,12 @@ cd "$(dirname "$0")"
 "$UV_EXE" run --no-sync radon mi -j ingenieria > build/mantenibilidad.json
 node --check ingenieria/static/app.js
 OPENSPEC_TELEMETRY=0 npm exec --yes --package=@fission-ai/openspec@2.3.0 -- openspec validate --all --strict
-"$UV_EXE" build --no-build-isolation --out-dir dist
 stage=$(mktemp -d "${TMPDIR:-/tmp}/ingenieria-deploy.XXXXXX")
-UV_PROJECT_ENVIRONMENT="$stage/.venv" "$UV_EXE" sync --locked --no-dev --no-install-project
-"$UV_EXE" pip install --python "$stage/.venv/bin/python" --no-deps dist/asistente_ciclo_vida-1.0.0-py3-none-any.whl
+"$UV_EXE" build --no-build-isolation --out-dir "$stage/paquetes"
+mkdir -p dist
+cp "$stage"/paquetes/* dist/
+UV_PROJECT_ENVIRONMENT="$stage/.venv" sync_runtime --no-install-project
+"$UV_EXE" pip install --python "$stage/.venv/bin/python" --no-deps "$stage"/paquetes/*.whl
 if [ "${1:-}" = "--servir" ]; then
     export INGENIERIA_DATA="${INGENIERIA_DATA:-$PWD/data}"
     cd "$stage"

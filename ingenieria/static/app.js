@@ -92,7 +92,7 @@ function render() {
   $("#breadcrumb").innerHTML = `${esc(project?.name || "Proyecto")} <span>/</span> ${sections[state.route][1]}`;
   $("#top-export").hidden = !project;
   if (project) $("#top-export").href = `${base()}/export`;
-  $("#provider-badge").textContent = state.config.copilot ? "Copilot disponible" : "Modo demo";
+  $("#provider-badge").textContent = state.config.copilot ? "Copilot configurado" : "Modo demo";
   content.setAttribute("aria-busy", "false");
   if (!project) {
     content.innerHTML = title("Proyectos", "Crea un proyecto para añadir fuentes y artefactos.", button("＋ Nuevo proyecto", "new-project", "", "primary"));

@@ -2,10 +2,6 @@
 set -eu
 cd "$(dirname "$0")"
 . ./scripts/uv-local.sh
-if [ -n "${COPILOT_GITHUB_TOKEN:-}" ]; then
-    "$UV_EXE" sync --locked --no-dev --extra copilot
-else
-    "$UV_EXE" sync --locked --no-dev
-fi
+sync_runtime
 printf '%s\n' "Abre http://127.0.0.1:${PORT:-8000}"
 exec "$UV_EXE" run --no-sync ingenieria servir --port "${PORT:-8000}" "$@"
