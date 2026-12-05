@@ -4,6 +4,8 @@ Proyecto 6 del Máster en Ciencia y Tecnología Informática, Digitalización de
 
 ## Arranque rápido
 
+Para compartir el proyecto con el equipo, consulta la [guía de instalación, uso y configuración de Copilot](docs/guia-arranque-equipo.md).
+
 Desde el directorio del repositorio, con [uv](https://docs.astral.sh/uv/getting-started/installation/) instalado:
 
 ```sh
