@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+group=${1:-GRUPO_6-35-58}
+case "$group" in
+    ''|*[!A-Za-z0-9._-]*) printf '%s\n' 'Usa un nombre de grupo sencillo.' >&2; exit 1 ;;
+esac
+if [ -n "$(git status --porcelain)" ]; then
+    printf '%s\n' 'Versiona los cambios para incluirlos en la entrega.' >&2
+    exit 1
+fi
+root=$PWD
+stage=$(mktemp -d "${TMPDIR:-/tmp}/entrega-ingenieria.XXXXXX")
+git clone --quiet --no-local "$root" "$stage/$group"
+git -C "$stage/$group" remote remove origin
+git for-each-ref --format='%(refname:short) %(objectname)' refs/heads | while read -r branch commit; do
+    git -C "$stage/$group" update-ref "refs/heads/$branch" "$commit"
+done
+mkdir -p dist
+tar -C "$stage" -czf "dist/$group.tgz" "$group"
+printf '%s\n' "$root/dist/$group.tgz"

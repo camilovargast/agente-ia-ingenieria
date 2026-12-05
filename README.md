@@ -1,90 +1,67 @@
-# Asistente de Ingeniería para el Ciclo de Vida del sistema
+# Asistente de ingeniería para el ciclo de vida del sistema
 
-El repositorio **agente-ia-ingenieria** contiene el desarrollo de un asistente basado en inteligencia artificial generativa para apoyar al ingeniero informático durante distintas fases del ciclo de vida del software. El asistente mantiene un contexto persistente del proyecto y permite generar y revisar artefactos de análisis de necesidades, requisitos, arquitectura, diseño, verificación y validación. Asimismo, proporciona trazabilidad entre los artefactos y se integra con herramientas de desarrollo para apoyar la continuidad y coherencia del trabajo.
+Proyecto 6 del Máster en Ciencia y Tecnología Informática, Digitalización de Ingeniería de Sistemas Complejos, UC3M. El asistente transforma fuentes en un contexto persistente y permite generar, revisar, trazar y exportar artefactos de ingeniería.
 
-## Planteamiento
+El [planteamiento original](docs/levantamiento-original.md) recoge las hipótesis y los objetivos iniciales del equipo.
 
-- **Nombre del repositorio:** agente-ia-ingenieria, 
-- **Área:** Ingeniería de Sistemas y de Software
-- **Tema:** Desarrollo de un asistente de inteligencia artificial generativadel software.
-- **Síntoma:** Dificultad de gestionar los artefactos de ingeniería durante el ciclo de vida del sistema. Actualmente, al arrancar un proyecto, el ingeniero dedica días a transformar fuentes dispersas (actas, correos, PDFs del cliente, normativa, especificaciones previas) en los primeros artefactos. Cuando usa un chatbot genérico, cada conversación empieza de cero, las respuestas no usan el contexto real del proyecto, los artefactos de distintas fases y fuentes se contradicen entre sí y no quedan trazadas relaciones lógicas y negocio entre ellos.
-- **Causa:** La información y requerimientos del problema esta dispersa en varíos documentos y herramientas, lo que dificulta mantener el contexto.
-- **Interes:** [AAAA-MM-DD]
-- **Consecuencias de no resolverlo:** 
-    - No se ofrecería un planteamiento rápido del proyecto de software porque el ingeniero tendría que proporcionarle el contexto a la IA manualmente.
-    - Pérdida del contexto relacionado con los avances del ingeniero cuando este decida cambiar de agente.
-    - Falta de consistencia en las respuestas de la IA durante las diferentes etapas del proyecto.
-- **Beneficios de resolverlo:** 
-    - Reduce significativamente el tiempo empleado por parte de un ingeniero en la creación de artefactos y validaciones.
-    - El **agente-ia-ingenieria** acompañará al ingeniero durante las diferentes etapas del proyecto, aprendiendo del contexto adicional proporcionado y almacenándolo en su memoria para consultas posteriores.
-- **Trabajos existentes:** [AAAA-MM-DD]
-- **Solución propuesta:** [AAAA-MM-DD]
-- **Hipótesis 1:** [Si se implementa un agente de IA generativa en Hermes capaz de analizar diferentes fuentes de información, mantener el contexto del proyecto y generar artefactos de ingeniería, entonces se reducirá al menos un X% el tiempo necesario para crear los artefactos iniciales y se mejorará su consistencia y trazabilidad, en comparación con el uso de un chatbot genérico sin contexto persistente.]
-- **Parámetros para corroborar la hipótesis 1:** [Tiempo de generación: reducción de al menos un X% del tiempo necesario para generar los artefactos iniciales.Consistencia de la información: al menos un X% de coherencia entre los artefactos generados y las fuentes originales.]
+## Arranque rápido
 
-- **Hipótesis 2:** Si un proyecto base se genera a partir de un contexto de proyecto persistente, estructurado y validado mediante reglas deterministas de conformidad semántica —como las definidas por SHACL o ShEx—, integrando las directrices de la guía de INCOSE, técnicas de especificación de requisitos basadas en BDD (Behavior-Driven Development) y la gramática de SysML v2, entonces se alcanzará una cobertura de trazabilidad de al menos el 90 % en la cadena **necesidad → requisito → arquitectura → prueba**, se reducirá en al menos un 40 % la cantidad de defectos de calidad por requisito y se disminuirá en al menos un 50 % el tiempo de preparación del proyecto, en comparación con dos enfoques de referencia:
+Para compartir el proyecto con el equipo, consulta la [guía de instalación, uso y configuración de Copilot](docs/guia-arranque-equipo.md).
 
-  - (a) el uso del mismo modelo de lenguaje de gran tamaño (LLM) en un entorno de chat aislado, utilizando las mismas fuentes de información; y
+Desde el directorio del repositorio, con [uv](https://docs.astral.sh/uv/getting-started/installation/) instalado:
 
-  - (b) la elaboración manual del proyecto.
+```sh
+./arrancar
+```
 
-- **Parámetros para corroborar la hipótesis 2:** Se ropone construir un marco de evaluación con indicadores cuantitativos, criterios de aceptación (cumplimiento) y un referente (protocolo o estandar) de comparación.
+Abre [http://127.0.0.1:8000](http://127.0.0.1:8000). El caso ficticio **Invernadero UC3M** se crea la primera vez. Las plantillas locales funcionan sin cuenta ni clave. El primer arranque descarga las dependencias. Los datos se guardan en `data/<proyecto>/`. Para iniciar sin precargar el caso usa `./arrancar --sin-demo`. Para usar otro puerto, ejecuta `PORT=8080 ./arrancar`.
 
-  - **Cobertura de trazabilidad**
-    - **Objetivo:** ≥ 90 %
-      Mide en qué proporción los elementos del proyecto están conectados de forma válida a lo largo de la cadena **necesidad → requisito → arquitectura → prueba**.
+Con Docker Compose instalado también se puede ejecutar `docker compose up --build --wait`.
 
-  - **Indicadores:**
-    - Porcentaje de necesidades vinculadas a los requisitos.
-    - Porcentaje de requisitos vinculados a los elementos arquitectónicos.
-    - Porcentaje de requisitos con pruebas asociadas.
-    - Porcentaje de cadenas completas y verificables de extremo a extremo (Pruebas de Integración).
-    - Se mediría la cadena completa, no solo la existencia de enlaces individuales.
+## Qué se puede demostrar
 
+- Cargar PDF con texto, TXT, Markdown y DOCX. La ingesta registra procedencia y huella. Los PDF sin capa de texto se identifican como tales.
+- Generar candidatos a necesidades, restricciones y actores. Continuar con requisitos, arquitectura y diseño en SysML v2, y verificación y validación en Gherkin.
+- Aprobar, rechazar, editar y consultar versiones. Revisar reglas INCOSE, validación estructural SHACL, duplicados, contradicciones y sintaxis.
+- Navegar por la matriz necesidad → requisito → arquitectura y prueba. Ver el impacto directo de cambios y exportar Markdown, CSV, modelos y escenarios.
 
-- **Calidad de los requisitos**
-    - **Objetivo:** reducir defectos ≥ 40 %
-Mide los defectos detectados por requisito incumplido o mal especificado.
+Consulta la [presentación de 10 diapositivas](docs/presentacion-proyecto-6.pptx) y el [guion de defensa](docs/defensa.md). La prueba corta consiste en aprobar `ARQ-004` y `PRU-004`, lo que lleva el indicador inicial de cadenas completas del 75 % al 100 %.
 
-    - **Indicadores:**
-        - Total de requisitos ambiguos o vagos.
-        - Total de requisitos no verificables.
-        - Total de requisitos incompletos o inconsistentes.
-        - Total de duplicidades y contradicciones.
-        - Porcentaje de incumplimientos de reglas sintácticas o semánticas.
+## Generación con IA y Hermes
 
-    - **Tiempo de preparación**
-        - **Objetivo:** reducir tiempo ≥ 50 %
-Mide el esfuerzo necesario para obtener un proyecto base que cumpla los criterios de aceptación establecidos.
+El motor de IA usa el SDK de GitHub Copilot. La dependencia actual se distribuye como `microsoft-copilot-sdk` y se importa como `copilot`. En una terminal donde `COPILOT_GITHUB_TOKEN` contenga una credencial autorizada de Copilot, ejecuta `./arrancar` y selecciona **Copilot · IA generativa** en el Asistente o al revisar contradicciones. `COPILOT_MODEL` permite fijar un modelo ofrecido por la cuenta. Usa fuentes de prueba cuando el proveedor sea externo. Cada propuesta se valida y queda pendiente de una decisión humana. La primera llamada puede descargar el runtime oficial.
 
-    - **Indicadores:**
-        - Tiempo hasta generar el primer proyecto base.
-        - Tiempo dedicado a corregir requisitos y modelos.
-        - Tiempo de validación y revisión.
-        - Tiempo total hasta alcanzar un tiempo definido previamente.
-        - Debe contabilizarse el tiempo de intervención humana, incluidas las correcciones, y no solo el tiempo de generación automática.
+La integración local de [Hermes Agent](docs/hermes.md) incluye una skill y un puente que consulta y genera artefactos desde la CLI del repositorio. La prueba de la sesión Hermes requiere su runtime y un modelo configurado. [SDK de GitHub Copilot](https://github.com/github/copilot-sdk)
 
+## CLI y API
 
-- **Estándares implicados:** Shacl, ShEx, NCOSE Guide to Writing Requirements v4 – Summary Sheet, SysML v2.
+```sh
+uv run --locked ingenieria demo
+uv run --locked ingenieria cargar invernadero ./ingenieria/fixtures/acta.md
+uv run --locked ingenieria consultar invernadero --tipo Requisito
+uv run --locked ingenieria enlazar invernadero NEC-001 REQ-002
+uv run --locked ingenieria validar invernadero
+uv run --locked ingenieria exportar invernadero
+```
 
+El acta incluida ya forma parte del caso precargado. El comando de carga sobre ese caso muestra el rechazo de duplicados. Para probar una carga nueva utiliza un archivo propio o crea otro proyecto con `ingenieria crear "Mi proyecto"` y usa el ID devuelto. Las rutas `/docs` y `/openapi.json` describen la API.
 
-## Objetivo General
+## Verificación y entrega
 
-Implementar un agente en Hermes para que analice las diferenes fuentes de información suministradas por el ingeniero y enriquesca el conexto a traves de diferentes validaciones para que apartir de este, el agente generará un proyecto base con los artectos solicitados.
+Con `uv`, Node.js 22+ y npm, un comando comprueba especificaciones OpenSpec, formato, pruebas y cobertura, genera documentación, construye el paquete, lo instala y verifica el despliegue local.
 
+```sh
+./pipeline
+```
 
-## Objetivos Específicos
+`./pipeline --servir` deja en ejecución la instalación construida. Los informes aparecen en `build/`, y el wheel y código fuente en `dist/`. `./entrega GRUPO_6-35-58` genera `dist/GRUPO_6-35-58.tgz` desde un repositorio limpio, con todo el historial local. El flujo de GitHub Actions está configurado para repetir la verificación y comprobar el contenedor. Consulta la [auditoría de la consigna](docs/auditoria-proyecto-final.md) para ver la evidencia disponible y los pasos de validación remota.
 
-| ID | Objetivo específico  | Resultado en el repositorio | Criterio de aceptación |objetivo |
-| --- | --- | --- | --- | --- |
-| OE1 | Analizar implementaciones agenticas similares en el mercado y evaluar su desempeño | [Tipo] | [Prioridad] | Pendiente |
-| OE2 | Diseñar la arquitectura para la implementeción del agente  | [Tipo] | [Prioridad] | Pendiente |
-| OE3 | Desarrollar los componentes de software adicionales para la entrenamiento del agente | [Componentes de software implementados e integrados en Hermes para el procesamiento de fuentes de información y enriquecimiento del contexto del proyecto.] | [Los componentes permiten procesar al menos 3 tipos de fuentes (PDF, TXT y DOCX), almacenar el contexto del proyecto] | Hipótesis: el uso de un agente con contexto persistente permite reducir el tiempo de generación de artefactos y mejorar su consistencia y trazabilidad. Parámetros: tiempo de generación, consistencia de la información y persistencia del contexto. |
-| OE4 | [Título breve] | [Tipo] | [Prioridad] | Pendiente |
-| OE5 | [Título breve] | [Tipo] | [Prioridad] | Pendiente |
+| Documento | Contenido |
+| --- | --- |
+| [Matriz de requisitos](docs/trazabilidad.md) | 38 requisitos v2 con componentes, decisiones, criterios de verificación y evidencia |
+| [Arquitectura y diseño](docs/diseno.md) | Componentes, modelo del contexto, estándares y ADR |
+| [Proceso](docs/proceso.md) | Sprints, backlog, ramas y CI/CD |
+| [Evaluación](docs/evaluacion.md) | Protocolo para medir la mejora de calidad y tiempo, y evidencia reproducida |
+| [Auditoría de la consigna](docs/auditoria-proyecto-final.md) | Resultado criterio por criterio y evidencia pendiente |
 
-**Tipos sugeridos:** Entregable, Funcionalidad, Tarea, Error, Investigación.
-
-**Prioridades:** Alta, Media, Baja.
-
-**Estados:** Pendiente, En curso, Bloqueado, En revisión, Completado, Cancelado.
+La hipótesis del 40 % de reducción de defectos y la comparación de tiempos se verifican con el experimento descrito en la evaluación. La cobertura de trazabilidad y los umbrales de rendimiento tienen casos automáticos. La consigna y el levantamiento corresponden a `PROYECTO_FINAL.pdf` (§4–9 y propuesta 6) y `PRACTICA_T1_CONSOLIDADO_GRUPO_6-35-58.pdf` (§3.6).

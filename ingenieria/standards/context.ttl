@@ -1,0 +1,41 @@
+@prefix ex: <urn:ingenieria:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ArtifactShape a sh:NodeShape ;
+  sh:targetClass ex:Artifact ;
+  sh:property [ sh:path ex:text ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "\\S" ; sh:message "El texto es obligatorio" ] ;
+  sh:property [ sh:path ex:title ; sh:minCount 1 ; sh:pattern "\\S" ; sh:message "El título es obligatorio" ] ;
+  sh:property [ sh:path ex:kind ; sh:minCount 1 ; sh:in ("Necesidad" "Requisito" "Arquitectura" "Prueba") ; sh:message "El tipo de artefacto debe estar definido" ] ;
+  sh:property [ sh:path ex:status ; sh:minCount 1 ; sh:in ("Propuesto" "Aprobado" "Rechazado") ; sh:message "El estado debe pertenecer al flujo de aprobación" ] ;
+  sh:property [ sh:path ex:originType ; sh:minCount 1 ; sh:in ("fuente" "ingeniero") ; sh:message "El tipo de origen es obligatorio" ] ;
+  sh:property [ sh:path ex:originRef ; sh:minCount 1 ; sh:pattern "\\S" ; sh:message "La referencia de origen es obligatoria" ] ;
+  sh:sparql [
+    sh:message "La fuente de origen debe existir en el proyecto activo" ;
+    sh:select """
+      PREFIX ex: <urn:ingenieria:>
+      SELECT $this (ex:originRef AS ?path) WHERE {
+        $this ex:originType "fuente" ; ex:originRef ?ref .
+        FILTER NOT EXISTS { ?source a ex:Source ; ex:id ?ref . }
+      }
+    """
+  ] .
+
+ex:LinkShape a sh:NodeShape ;
+  sh:targetSubjectsOf ex:traces ;
+  sh:property [ sh:path ex:traces ; sh:class ex:Artifact ; sh:message "El destino del enlace debe existir" ] ;
+  sh:sparql [
+    sh:message "Los extremos deben existir y respetar los tipos de enlace permitidos" ;
+    sh:select """
+      PREFIX ex: <urn:ingenieria:>
+      SELECT $this (ex:traces AS ?path) WHERE {
+        $this ex:traces ?target .
+        FILTER NOT EXISTS {
+          $this a ex:Artifact ; ex:kind ?from .
+          ?target a ex:Artifact ; ex:kind ?to .
+          FILTER ((?from = "Necesidad" && ?to = "Requisito") ||
+                  (?from = "Requisito" && ?to IN ("Arquitectura", "Prueba")))
+        }
+      }
+    """
+  ] .

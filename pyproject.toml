@@ -1,0 +1,44 @@
+[project]
+name = "asistente-ciclo-vida"
+version = "1.0.0"
+description = "Asistente de ingeniería para el ciclo de vida del sistema"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.34,<1",
+    "python-multipart>=0.0.18,<1",
+    "pypdf>=5,<8",
+    "pyshacl>=0.30,<1",
+    "sysmlpy>=0.102,<1",
+    "gherkin-official>=32,<50",
+]
+
+[project.optional-dependencies]
+copilot = ["microsoft-copilot-sdk>=2,<3"]
+
+[project.scripts]
+ingenieria = "ingenieria.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "pytest-cov>=6,<8", "httpx>=0.27,<1", "ruff>=0.11,<1", "radon>=6,<7", "hatchling>=1.27,<2"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ingenieria"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = [
+    "ignore:Using .* with .*testclient.* is deprecated",
+    "ignore:Dataset\\.(default_context|identifier) is deprecated:DeprecationWarning:rdflib\\.graph",
+]
+
+[tool.ruff]
+line-length = 105
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
