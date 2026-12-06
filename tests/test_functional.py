@@ -68,6 +68,11 @@ def test_demo_metrics_approval_export_restart_and_history(client, store, demo):
         )
         assert edit.status_code == 200
     assert len(edit.json()["history"]) == 2 and edit.json()["history"][0]["date"]
+    unchanged = client.patch(
+        base + "/artifacts/REQ-004",
+        json={"title": title, "text": "El sistema deberá guardar el historial durante 30 días."},
+    )
+    assert len(unchanged.json()["history"]) == 2
     with TestClient(create_app(Store(store.root))) as restarted:
         snapshot = restarted.get(base).json()
         assert len(snapshot["sources"]) == 1 and len(snapshot["links"]) == 12

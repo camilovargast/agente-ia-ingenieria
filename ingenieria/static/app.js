@@ -240,7 +240,12 @@ function artifactForm(row) {
       if (!body.source_id) delete body.source_id;
       if (!body.category) delete body.category;
     }
-    await api(`${base()}/artifacts${row ? `/${row.id}` : ""}`, row ? "PATCH" : "POST", body);
+    const result = await api(`${base()}/artifacts${row ? `/${row.id}` : ""}`, row ? "PATCH" : "POST", body);
+    if (row && result.history.length === row.history.length) {
+      modal.close();
+      notify("No hay cambios que guardar.");
+      return;
+    }
     await save(row ? "Versión guardada. Se marcaron los artefactos enlazados." : "Propuesta creada.");
   });
   if (!row) {
