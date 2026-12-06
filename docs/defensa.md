@@ -13,7 +13,7 @@ INGENIERIA_DATA="$(mktemp -d)" PORT=8080 ./arrancar
 | 3 | Entrar en Trazabilidad y abrir la ficha de REQ-004. | La matriz deja vacías las columnas aún sin aprobados. En la ficha se ven los enlaces a ARQ-004 y PRU-004, ambos propuestos. |
 | 4 | Aprobar ARQ-004 y PRU-004 desde Artefactos. | Se completa la última cadena y el indicador sube a 100 %. |
 | 5 | Editar REQ-004 y abrir sus versiones y enlaces. | La versión se conserva. NEC-004, ARQ-004 y PRU-004 quedan pendientes de revisión. |
-| 6 | En Asistente, seleccionar REQ-004 para generar diseño o validación. | Aparece una nueva propuesta enlazada. La ficha identifica el motor utilizado. |
+| 6 | En Asistente, elegir la fase «Detallar diseño» o «Preparar validación» en la columna **Fase**. En «Entradas de la fase», dejar marcado solo REQ-004 y generar. | Aparece una nueva propuesta enlazada. La ficha identifica el motor utilizado. |
 | 7 | Exportar. Abrir la matriz CSV y el Markdown. | Los aprobados aparecen en el paquete. Los modelos y escenarios tienen archivos propios. |
 | 8 | Reiniciar y abrir el mismo proyecto. | Se recuperan fuentes, artefactos, enlaces y versiones. |
 

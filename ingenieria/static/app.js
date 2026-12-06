@@ -173,7 +173,7 @@ function assistantView() {
   const inputs = phase[2] ? list().filter((row) => row.kind === phase[2] && row.status === "Aprobado" && (phase[2] !== "Necesidad" || row.category === "Necesidad")) : state.project.sources.filter((row) => row.characters);
   const steps = Object.entries(stages).map(([value, [name]]) => `<button class="phase ${state.phase === value ? "active" : ""}" data-action="phase" data-id="${value}" aria-pressed="${state.phase === value}">${esc(name)}</button>`).join("");
   const selection = inputs.map((row) => `<label class="check-row"><input type="checkbox" name="ids" value="${esc(row.id)}" checked><span>${esc(row.title || row.filename)}</span><small class="mono muted">${esc(row.id)}</small></label>`).join("");
-  return title("Asistente", "Genera propuestas a partir del contexto persistente del proyecto activo.") + `<div class="assistant-grid"><aside class="card phases" aria-label="Fases">${steps}</aside>` + cards(phase[0], `<form id="generate-form" class="panel-form"><p class="muted">${esc(phase[1])}</p>${providerField()}<fieldset><legend>Entradas de la fase</legend>${selection || empty("Añade fuentes con texto o aprueba artefactos de la fase anterior.")}</fieldset><button type="submit" class="button primary" ${inputs.length ? "" : "disabled"}>✧ Generar propuestas</button></form>`) + "</div>";
+  return title("Asistente", "Genera propuestas a partir del contexto persistente del proyecto activo.") + `<div class="assistant-grid"><aside class="card phases" aria-labelledby="phases-title"><h3 id="phases-title" class="phases-title">Fase</h3>${steps}</aside>` + cards(phase[0], `<form id="generate-form" class="panel-form"><p class="muted">${esc(phase[1])}</p>${providerField()}<fieldset><legend>Entradas de la fase</legend>${selection || empty("Añade fuentes con texto o aprueba artefactos de la fase anterior.")}</fieldset><button type="submit" class="button primary" ${inputs.length ? "" : "disabled"}>✧ Generar propuestas</button></form>`) + "</div>";
 }
 
 function exportsView() {
@@ -240,7 +240,12 @@ function artifactForm(row) {
       if (!body.source_id) delete body.source_id;
       if (!body.category) delete body.category;
     }
-    await api(`${base()}/artifacts${row ? `/${row.id}` : ""}`, row ? "PATCH" : "POST", body);
+    const result = await api(`${base()}/artifacts${row ? `/${row.id}` : ""}`, row ? "PATCH" : "POST", body);
+    if (row && result.history.length === row.history.length) {
+      modal.close();
+      notify("No hay cambios que guardar.");
+      return;
+    }
     await save(row ? "Versión guardada. Se marcaron los artefactos enlazados." : "Propuesta creada.");
   });
   if (!row) {
