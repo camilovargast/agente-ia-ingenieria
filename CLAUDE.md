@@ -1,59 +1,59 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Este archivo orienta a Claude Code (claude.ai/code) cuando trabaja con el código de este repositorio. Mantenlo en español.
 
-## Project
+## Proyecto
 
-UC3M master's project (Proyecto 6, Grupo 6-35-58): a systems-engineering assistant that ingests sources (PDF/TXT/MD/DOCX) into a persistent per-project context, generates lifecycle artifacts (needs → requirements → architecture/design in SysML v2 → verification/validation in Gherkin), requires human approval, validates them and exports a traceability matrix. Everything user-facing (UI, error messages, CLI help, docs, commit messages) is written in **Spanish**; keep it that way.
+Proyecto 6 del máster de la UC3M (Grupo 6-35-58): un asistente de ingeniería de sistemas que carga fuentes (PDF/TXT/MD/DOCX) en un contexto persistente por proyecto, genera artefactos del ciclo de vida (necesidades → requisitos → arquitectura/diseño en SysML v2 → verificación/validación en Gherkin), exige aprobación humana, los valida y exporta una matriz de trazabilidad. Todo lo que ve la persona usuaria (interfaz, mensajes de error, ayuda de la CLI, documentación, mensajes de commit) está en **español**; mantenlo así.
 
-## Commands
+## Comandos
 
-All tooling goes through `uv` (pinned lockfile; always use `--locked`/`--no-sync` as the scripts do).
+Todas las herramientas pasan por `uv` (lockfile fijado; usa siempre `--locked`/`--no-sync` como hacen los scripts).
 
 ```sh
-./arrancar                       # sync runtime deps and serve the web UI at :8000 (seeds the "invernadero" demo)
-./arrancar --sin-demo            # serve without seeding; PORT=8080 ./arrancar for another port
-./pipeline                       # full CI gate: ruff, format check, pytest + coverage ≥80%, docs check,
-                                 # radon, node --check app.js, OpenSpec validate, build wheel, smoke test
-./pipeline --servir              # same, then serve the built wheel
+./arrancar                       # sincroniza dependencias y sirve la interfaz web en :8000 (precarga «invernadero»)
+./arrancar --sin-demo            # arranca sin precargar; PORT=8080 ./arrancar para otro puerto
+./pipeline                       # verificación completa de CI: ruff, formato, pytest + cobertura ≥80 %, documentación,
+                                 # radon, node --check app.js, OpenSpec, construcción del wheel y prueba de humo
+./pipeline --servir              # lo mismo y después sirve el wheel construido
 
-uv run --locked pytest                                   # all tests
-uv run --locked pytest tests/test_validation.py::test_x  # single test
+uv run --locked pytest                                   # todas las pruebas
+uv run --locked pytest tests/test_validation.py::test_x  # una sola prueba
 uv run --locked ruff check ingenieria scripts tests
 uv run --locked ruff format ingenieria scripts tests
-uv run --locked python scripts/generar_docs.py           # regenerate derived docs (see below)
+uv run --locked python scripts/generar_docs.py           # regenera la documentación derivada (ver abajo)
 uv run --locked ingenieria --help   # servir, demo, proyectos, crear, consultar, cargar, artefacto, editar,
                                     # decidir, enlazar, generar, revisar, exportar, validar, indicadores
-./entrega GRUPO_6-35-58          # build dist/<group>.tgz; refuses to run with a dirty tree
+./entrega GRUPO_6-35-58          # genera dist/<grupo>.tgz; se niega a correr con cambios sin versionar
 ```
 
-OpenSpec validation in `./pipeline` needs Node 22+ and npm. Copilot generation needs `COPILOT_GITHUB_TOKEN` (and optionally `COPILOT_MODEL`); `scripts/uv-local.sh` adds the `copilot` extra automatically when the token is set.
+La validación OpenSpec de `./pipeline` requiere Node 22+ y npm. La generación con Copilot requiere `COPILOT_GITHUB_TOKEN` (y opcionalmente `COPILOT_MODEL`); `scripts/uv-local.sh` agrega el extra `copilot` automáticamente cuando el token está definido.
 
-## Architecture
+## Arquitectura
 
-Package `ingenieria/` is a FastAPI app plus an argparse CLI sharing the same core modules:
+El paquete `ingenieria/` es una aplicación FastAPI más una CLI con argparse que comparten los mismos módulos:
 
-- `domain.py` — Pydantic input models and the core vocabulary: artifact kinds (`Necesidad`/`Requisito`/`Arquitectura`/`Prueba` → IDs `NEC-/REQ-/ARQ-/PRU-NNN`), allowed categories per kind, statuses (`Propuesto`/`Aprobado`/`Rechazado`), generation phases, and the only legal link directions (`LINKS`). `Problem(message, status)` is the single error type; the API maps it to JSON with that HTTP status.
-- `store.py` — no database. Each project is `$INGENIERIA_DATA/<id>/context.json` (default `data/`), a single JSON snapshot holding `sources`, `artifacts`, `links`, `reviews`. Mutations must go through `with store.write(pid) as context:` which takes an `fcntl` lock, bumps `revision` and saves atomically.
-- `artifacts.py` — pure functions over the context dict: add, edit (archives history and marks linked artifacts `pending` for impact review), decide, link.
-- `sources.py` — ingestion with provenance and hash; duplicate uploads are rejected.
-- `assistant.py` — generation per phase. `STAGES` defines which approved artifacts of the previous phase feed each phase. Two providers: `demo` (offline deterministic templates, no credentials) and `copilot` (GitHub Copilot SDK, imported lazily as `copilot`, tools disabled, JSON schema–constrained output). All proposals land as `Propuesto` and need a human decision.
-- `validation.py` — INCOSE-style rules, SHACL over an RDF view of the context (`standards/context.ttl`), SysML v2 (`sysmlpy`) and Gherkin syntax checks, duplicates and contradiction detection.
-- `trace.py` — traceability matrix/coverage indicators computed from **approved** artifacts only, and Markdown/CSV/ZIP export.
-- `demo.py` — seeds the fictional "Invernadero UC3M" project (id `invernadero`). The defense demo relies on it: approving `ARQ-004` and `PRU-004` moves complete-chain coverage from 75 % to 100 %; tests assert this, so keep the seed consistent.
-- `static/` — vanilla JS single-page UI (no build step).
+- `domain.py` — modelos de entrada Pydantic y el vocabulario central: tipos de artefacto (`Necesidad`/`Requisito`/`Arquitectura`/`Prueba` → IDs `NEC-/REQ-/ARQ-/PRU-NNN`), categorías permitidas por tipo, estados (`Propuesto`/`Aprobado`/`Rechazado`), fases de generación y las únicas direcciones de enlace válidas (`LINKS`). `Problem(mensaje, status)` es el único tipo de error; la API lo convierte en JSON con ese código HTTP.
+- `store.py` — no hay base de datos. Cada proyecto es `$INGENIERIA_DATA/<id>/context.json` (por defecto `data/`), una única instantánea JSON con `sources`, `artifacts`, `links` y `reviews`. Toda modificación debe hacerse con `with store.write(pid) as context:`, que toma un bloqueo `fcntl`, incrementa `revision` y guarda de forma atómica.
+- `artifacts.py` — funciones puras sobre el diccionario del contexto: crear, editar (archiva la versión anterior y marca como `pending` los artefactos enlazados para revisar el impacto; si título y texto no cambian, no hace nada), decidir y enlazar.
+- `sources.py` — ingesta con procedencia y huella; rechaza cargas duplicadas.
+- `assistant.py` — generación por fase. `STAGES` define qué artefactos aprobados de la fase anterior alimentan cada fase. Dos motores: `demo` (plantillas locales deterministas, sin credenciales) y `copilot` (SDK de GitHub Copilot, importado de forma diferida como `copilot`, sin herramientas y con salida restringida por esquema JSON). Todas las propuestas quedan en `Propuesto` y necesitan una decisión humana.
+- `validation.py` — reglas tipo INCOSE, SHACL sobre una vista RDF del contexto (`standards/context.ttl`), sintaxis SysML v2 (`sysmlpy`) y Gherkin, duplicados y contradicciones.
+- `trace.py` — matriz de trazabilidad e indicadores de cobertura calculados **solo con artefactos aprobados**, y exportación a Markdown/CSV/ZIP.
+- `demo.py` — precarga el proyecto ficticio «Invernadero UC3M» (id `invernadero`). La demostración de la defensa depende de él: aprobar `ARQ-004` y `PRU-004` sube las cadenas completas del 75 % al 100 %; las pruebas lo comprueban, así que mantén la precarga coherente.
+- `static/` — interfaz de una sola página en JavaScript sin framework ni paso de compilación.
 
-Tests (`tests/conftest.py`) use a `Store` on `tmp_path`, a `TestClient(create_app(store))`, and the `demo` fixture for the seeded project.
+Las pruebas (`tests/conftest.py`) usan un `Store` sobre `tmp_path`, un `TestClient(create_app(store))` y el fixture `demo` para el proyecto precargado.
 
-## Requirements traceability (derived files)
+## Trazabilidad de requisitos (archivos derivados)
 
-`docs/requisitos_v2.csv` (pipe-delimited, exactly 38 rows) is the single source of truth for requirements. Each row names its component file, ADR (`docs/adr-NN.md`) and verifying test function names. `scripts/generar_docs.py` asserts all of those exist and generates `openspec/specs/*/spec.md` and `docs/trazabilidad.md`; `--check` (run in `./pipeline`) fails if they are stale. Therefore:
+`docs/requisitos_v2.csv` (separado por `|`, exactamente 38 filas) es la única fuente de verdad de los requisitos. Cada fila indica su archivo de componente, su ADR (`docs/adr-NN.md`) y los nombres de las funciones de prueba que lo verifican. `scripts/generar_docs.py` comprueba que todo eso exista y genera `openspec/specs/*/spec.md` y `docs/trazabilidad.md`; con `--check` (lo ejecuta `./pipeline`) falla si están desactualizados. Por lo tanto:
 
-- Never hand-edit `openspec/specs/*/spec.md` or `docs/trazabilidad.md`; edit the CSV and regenerate.
-- Renaming/removing a test, component file or ADR referenced in the CSV breaks the docs generation — update the CSV too.
+- Nunca edites a mano `openspec/specs/*/spec.md` ni `docs/trazabilidad.md`; edita el CSV y regenera.
+- Renombrar o eliminar una prueba, un archivo de componente o un ADR citado en el CSV rompe la generación de la documentación: actualiza también el CSV.
 
-## Workflow
+## Flujo de trabajo
 
-`main` is the deliverable, `develop` integrates; work on `feature/p6-XX-descripcion` or `fix/p6-XX-descripcion` branched from `develop`. PRs link the issue, requirement ID and test/ADR. CI (`.github/workflows/ci.yml`) runs `./pipeline`, a Docker Compose smoke test and `./entrega`.
+`main` es la versión entregable y `develop` integra; se trabaja en `feature/p6-XX-descripcion` o `fix/p6-XX-descripcion` creadas desde `develop`, y los PR van hacia `develop`, no hacia `main`. Los PR enlazan el issue, el ID del requisito y la prueba o el ADR, siguiendo `.github/pull_request_template.md`. La CI (`.github/workflows/ci.yml`) ejecuta `./pipeline`, una prueba de humo con Docker Compose y `./entrega`.
 
-`.hermes/skills/ingenieria-ciclo/SKILL.md` plus `scripts/hermes-puente` expose a read/generate subset of the CLI to Hermes Agent; keep the bridge's allowed operations in sync with CLI command names.
+`.hermes/skills/ingenieria-ciclo/SKILL.md` junto con `scripts/hermes-puente` exponen a Hermes Agent un subconjunto de la CLI (consulta y generación); mantén las operaciones permitidas del puente alineadas con los nombres de los comandos de la CLI.
