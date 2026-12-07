@@ -10,7 +10,7 @@ from pydantic import Field, ValidationError
 from . import artifacts
 from .domain import ArtifactInput, Input, Problem, now
 from .trace import approved
-from .validation import REQUIREMENT, contradictions, syntax_errors
+from .validation import REQUIREMENT, contradictions, duplicate_key, syntax_errors
 
 STAGES = {
     "fuentes": ("Necesidad", "Necesidad", None),
@@ -243,7 +243,27 @@ def generate(store, project_id, data):
     with store.write(project_id) as working:
         if context["revision"] != working["revision"]:
             raise Problem("El contexto cambió durante la generación. Vuelve a lanzar la operación.", 409)
+        seen = {
+            duplicate_key(row) for row in working["artifacts"].values() if row["status"] != "Rechazado"
+        }
+        fresh = []
         for proposal in generated:
+            key = duplicate_key(
+                {
+                    "kind": kind,
+                    "category": proposal.category if data.phase == "fuentes" else category,
+                    "text": proposal.text,
+                }
+            )
+            if key not in seen:
+                seen.add(key)
+                fresh.append(proposal)
+        if not fresh:
+            raise Problem(
+                "Todas las propuestas ya existen en el proyecto. Rechaza las anteriores si quieres regenerarlas.",
+                409,
+            )
+        for proposal in fresh:
             parent = selected[proposal.ref]
             origin = parent.get("origin", {})
             source_id = (

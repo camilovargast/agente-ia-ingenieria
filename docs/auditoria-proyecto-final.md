@@ -38,6 +38,16 @@ El asistente es funcional en modo local con plantillas. Se verificaron la ingest
 3. La validación de Gherkin acepta escenarios dentro de una `Regla` en español. Se añadió una prueba de regresión.
 4. La matriz generada enlaza con las especificaciones OpenSpec y los archivos de pruebas. El guion indica cómo arrancar con datos de demo nuevos sin modificar los datos existentes.
 
+## Actualización del 9 de diciembre de 2026
+
+Tres ajustes complementan la revisión de artefactos. Las demás comprobaciones de este documento siguen vigentes.
+
+1. **RF-VAL-05.** Al volver a generar no se crean propuestas con el mismo tipo, categoría y texto normalizado que un artefacto existente no rechazado. La validación detecta duplicados en todos los tipos de artefacto.
+2. **RF-TRZ-02.** Un actor no origina requisitos. Se comprueba al enlazar y en la forma SHACL de enlaces.
+3. **RF-VAL-01.** El patrón «[Cuando/Mientras …,] el sistema deberá <verbo> <objeto>», que ya se exigía a las propuestas generadas, se comprueba también en los requisitos escritos o editados a mano.
+
+`./pipeline` en verde tras el cambio: 30 pruebas aprobadas, 93,37 % de cobertura de sentencias y 8 especificaciones OpenSpec validadas. La demostración del caso Invernadero UC3M no cambia: el informe inicial sigue mostrando solo R7 en REQ-005 y la cobertura pasa del 75 % al 100 % al aprobar ARQ-004 y PRU-004.
+
 ## Evidencia para el cierre académico
 
 1. Configurar el acceso a Copilot para el equipo y guardar el resultado de una generación real a partir de una fuente de prueba, desde la propuesta hasta la aprobación y la exportación. Registrar también la respuesta de Hermes si se exige el requisito de la práctica.

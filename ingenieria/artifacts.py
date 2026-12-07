@@ -81,6 +81,10 @@ def link(context, origin, target):
         raise Problem(
             "Enlace inválido. Usa Necesidad → Requisito, Requisito → Arquitectura o Requisito → Prueba."
         )
+    if left.get("category") == "Actor":
+        raise Problem(
+            "Un actor no origina requisitos. Enlaza la necesidad o la restricción que lo involucra."
+        )
     edge = {"origin": origin, "target": target}
     if edge in context["links"]:
         raise Problem("El enlace ya existe.", 409)

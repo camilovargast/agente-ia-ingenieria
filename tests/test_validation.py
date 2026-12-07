@@ -94,3 +94,28 @@ Característica: Alta de salas
       Entonces el sistema rechaza el alta
 """
     assert validation.syntax_errors("Prueba", body) == []
+
+
+def test_pattern_duplicated_needs_and_actor_links(store, pid):
+    sample = store.read(pid)
+    loose = artifacts.add(sample, ArtifactInput(kind="Requisito", title="Prueba", text="Prueba_Astrid"))
+    styled = artifacts.add(
+        sample,
+        ArtifactInput(kind="Requisito", title="Ok", text="El sistema deberá registrar la humedad."),
+    )
+    first, second = (
+        artifacts.add(sample, ArtifactInput(kind="Necesidad", title="N", text=text))
+        for text in ("Avisar al responsable.", "avisar al responsable")
+    )
+    actor = artifacts.add(
+        sample, ArtifactInput(kind="Necesidad", category="Actor", title="A", text="La operadora.")
+    )
+    sample["links"].append({"origin": actor["id"], "target": styled["id"]})
+    findings = validation.report(sample)["findings"]
+    assert [row["ids"] for row in findings if row["rule"] == "Patrón"] == [[loose["id"]]]
+    duplicated = [row for row in findings if row["rule"] == "Duplicado"]
+    assert duplicated[0]["ids"] == [first["id"], second["id"]]
+    assert duplicated[0]["message"].startswith("Las necesidades")
+    assert any(row["group"] == "SHACL" and row["ids"] == [actor["id"]] for row in findings)
+    artifacts.decide(sample, second["id"], Decision(status="Rechazado"))
+    assert not list(validation.duplicates(sample["artifacts"].values()))

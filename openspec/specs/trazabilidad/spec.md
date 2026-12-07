@@ -14,11 +14,11 @@ Especificación derivada del levantamiento v2 del equipo 6.
 - **THEN** Se crean los tres tipos permitidos entre artefactos existentes.
 
 ### Requirement: RF-TRZ-02
-**SHALL** Se rechazarán los enlaces fuera de los tipos autorizados o con extremos inexistentes.
+**SHALL** Se rechazarán los enlaces fuera de los tipos autorizados, con extremos inexistentes o que partan de un actor.
 
 #### Scenario: Verificación de RF-TRZ-02
 - **WHEN** se aplica el caso de aceptación de RF-TRZ-02
-- **THEN** Prueba→Necesidad y un destino inexistente se rechazan.
+- **THEN** Prueba→Necesidad, un destino inexistente y Actor→Requisito se rechazan.
 
 ### Requirement: RF-TRZ-03
 **SHALL** Se medirán necesidades con requisito, requisitos con arquitectura, requisitos con prueba y cadenas completas.

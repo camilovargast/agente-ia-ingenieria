@@ -67,7 +67,7 @@ def shacl(context):
         graph.add((node, RDF.type, EX.Artifact))
         origin = artifact.get("origin") or {}
         values = {**artifact, "originType": origin.get("type"), "originRef": origin.get("ref")}
-        for key in ("text", "title", "kind", "status", "originType", "originRef"):
+        for key in ("text", "title", "kind", "category", "status", "originType", "originRef"):
             if values.get(key) is not None:
                 graph.add((node, EX[key], Literal(values[key])))
     for edge in context["links"]:
@@ -99,19 +99,34 @@ def syntax_errors(kind, text):
     return []
 
 
+PLURAL = {
+    "Necesidad": "Las necesidades",
+    "Requisito": "Los requisitos",
+    "Arquitectura": "Las arquitecturas",
+    "Prueba": "Las pruebas",
+}
+
+
+def duplicate_key(artifact):
+    """Clave de comparación: mismo tipo, misma categoría y mismo texto normalizado."""
+    return artifact["kind"], artifact.get("category"), normalize(artifact["text"])
+
+
 def duplicates(elements):
     grouped = defaultdict(list)
     for artifact in elements:
-        normalized = normalize(artifact["text"])
-        if normalized:
-            grouped[normalized].append(artifact["id"])
-    for text, ids in grouped.items():
+        if artifact.get("status") == "Rechazado":
+            continue
+        key = duplicate_key(artifact)
+        if key[2]:
+            grouped[key].append(artifact["id"])
+    for (kind, _, text), ids in grouped.items():
         if len(ids) > 1:
             yield issue(
                 "Consistencia",
                 "Duplicado",
                 ids,
-                "Los requisitos tienen el mismo texto normalizado.",
+                f"{PLURAL.get(kind, 'Los artefactos')} tienen el mismo texto normalizado.",
                 text,
             )
 
@@ -158,12 +173,26 @@ def contradictions(context):
                     )
 
 
+def pattern(artifact):
+    """El requisito debe expresar una obligación del sistema con el patrón de la guía de estilo."""
+    if not REQUIREMENT.match(artifact["text"].strip()):
+        yield issue(
+            "INCOSE",
+            "Patrón",
+            [artifact["id"]],
+            "Redacta el requisito con el patrón «[Cuando/Mientras <condición>,] el sistema deberá "
+            "<verbo> <objeto>».",
+            artifact["text"].strip()[:60],
+        )
+
+
 def report(context):
     artifacts = context["artifacts"].values()
     requirements = [artifact for artifact in artifacts if artifact["kind"] == "Requisito"]
     findings = [finding for artifact in requirements for finding in incose(artifact)]
+    findings.extend(finding for artifact in requirements for finding in pattern(artifact))
     findings.extend(shacl(context))
-    findings.extend(duplicates(requirements))
+    findings.extend(duplicates(artifacts))
     findings.extend(contradictions(context))
     for artifact in artifacts:
         for error in syntax_errors(artifact["kind"], artifact["text"]):

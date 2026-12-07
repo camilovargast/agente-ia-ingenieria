@@ -90,6 +90,8 @@ unset COPILOT_GITHUB_TOKEN
 | El motor Copilot no aparece | Detén la aplicación y arranca con el bloque de token desde la misma terminal. Recarga la aplicación y busca **Copilot · IA generativa** en el selector **Motor**. |
 | Copilot aparece pero falla al generar | Comprueba en GitHub el acceso de tu cuenta a Copilot y la vigencia del token con el permiso **Copilot Requests**. Puedes elegir **Plantillas locales** para seguir la demo. |
 | El asistente pide entradas para generar | Carga una fuente con texto para analizarla. Para generar requisitos, aprueba primero una necesidad. Para los modelos y las pruebas, aprueba primero un requisito. |
+| `Todas las propuestas ya existen en el proyecto` | Esas entradas ya generaron las mismas propuestas. Revísalas en **Artefactos**. Para volver a generarlas, rechaza antes las anteriores. |
+| `Un actor no origina requisitos` | Enlaza el requisito con la necesidad o la restricción que involucra al actor. |
 
 ## Ejecutar las comprobaciones del repositorio
 

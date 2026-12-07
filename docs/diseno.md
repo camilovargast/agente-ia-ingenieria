@@ -34,7 +34,7 @@ flowchart LR
 
 Un proyecto tiene fuentes, artefactos, enlaces y revisiones. Una fuente conserva texto, estado, nombre, fecha y SHA-256. Un artefacto tiene ID, tipo, categoría, texto, origen, estado de aprobación, bandera de revisión e historial. El origen puede señalar una fuente o un ingeniero. Las citas de extracción se comprueban antes de persistir la propuesta.
 
-Necesidad, Requisito, Arquitectura y Prueba son los tipos de traza de la práctica. Las categorías Actor y Restricción se guardan en la familia Necesidad como contexto. Diseño se representa como subtipo de Arquitectura. Verificación y Validación se representan como subtipos de Prueba. El objetivo de cobertura usa la categoría Necesidad y cuenta una cadena por necesidad.
+Necesidad, Requisito, Arquitectura y Prueba son los tipos de traza de la práctica. Las categorías Actor y Restricción se guardan en la familia Necesidad como contexto. Un actor no origina requisitos: el enlace hacia un requisito parte de la necesidad o la restricción que lo involucra. Al generar, no se crean propuestas con el mismo tipo, categoría y texto normalizado que un artefacto existente no rechazado. Diseño se representa como subtipo de Arquitectura. Verificación y Validación se representan como subtipos de Prueba. El objetivo de cobertura usa la categoría Necesidad y cuenta una cadena por necesidad.
 
 ## Estándares aplicados
 

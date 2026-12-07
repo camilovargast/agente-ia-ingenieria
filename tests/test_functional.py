@@ -184,3 +184,28 @@ def test_origin_shows_source_file_and_line(client, demo):
     assert locations["REQ-001"] == locations["ARQ-001"] == locations["PRU-001"]
     assert locations["NEC-004"]["line"] == 8
     assert manual["id"] not in locations
+
+
+def test_generation_skips_duplicates_and_actor_links(client, pid):
+    base = f"/api/projects/{pid}"
+    acta = "Actor: Operadora del laboratorio.\nRestricción: Uso en red local.\nNecesidad: Registrar la humedad cada 60 s."
+    source = client.post(base + "/sources", files={"file": ("acta.txt", acta.encode())}).json()
+    rows = client.post(base + "/generate", json={"phase": "fuentes", "ids": [source["id"]]}).json()
+    again = client.post(base + "/generate", json={"phase": "fuentes", "ids": [source["id"]]})
+    assert again.status_code == 409 and "ya existen" in again.text
+    by_category = {row["category"]: row for row in rows}
+    need = by_category["Necesidad"]["id"]
+    client.post(f"{base}/artifacts/{need}/decision", json={"status": "Rechazado"})
+    regenerated = client.post(
+        base + "/generate", json={"phase": "fuentes", "ids": [source["id"]]}
+    ).json()
+    assert [row["category"] for row in regenerated] == ["Necesidad"]
+    need = regenerated[0]["id"]
+    client.post(f"{base}/artifacts/{need}/decision", json={"status": "Aprobado"})
+    requirement = client.post(base + "/generate", json={"phase": "requisitos", "ids": [need]}).json()[0]
+    repeated = client.post(base + "/generate", json={"phase": "requisitos", "ids": [need]})
+    assert repeated.status_code == 409
+    link = client.post(
+        base + "/links", json={"origin": by_category["Actor"]["id"], "target": requirement["id"]}
+    )
+    assert link.status_code == 400 and "actor no origina requisitos" in link.text
