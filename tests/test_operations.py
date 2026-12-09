@@ -82,6 +82,8 @@ def test_privacy_and_copilot_model_contract(client, store, pid, monkeypatch):
                 ref="NEC-001",
                 title="Registro de humedad",
                 text="El sistema deberá registrar la humedad cada 60 s.",
+                category=None,
+                evidence=None,
             )
         return schema(proposals=[proposal])
 
@@ -104,6 +106,15 @@ def test_privacy_and_copilot_model_contract(client, store, pid, monkeypatch):
     monkeypatch.delenv("COPILOT_GITHUB_TOKEN")
     response = client.post(base + "/generate", json={"phase": "fuentes", "provider": "copilot"})
     assert response.status_code == 503
+
+
+@pytest.mark.parametrize("schema", [assistant.Proposals, assistant.Conflicts])
+def test_copilot_schemas_are_strict(schema):
+    definition = schema.model_json_schema()
+    objects = [definition, *definition.get("$defs", {}).values()]
+    for node in objects:
+        assert node["additionalProperties"] is False, node["title"]
+        assert sorted(node["required"]) == sorted(node["properties"]), node["title"]
 
 
 def test_generation_rejects_untrusted_model_output(store, pid, monkeypatch):
