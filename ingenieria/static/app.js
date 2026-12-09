@@ -105,9 +105,18 @@ function table(headers, rows, emptyLabel) {
   return rows.length ? `<div class="table-scroll"><table><thead><tr>${headers.map((value) => `<th scope="col">${esc(value)}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>` : empty(emptyLabel);
 }
 
+function originCell(row) {
+  if (row.origin.type !== "fuente") return `<span class="origin muted">Ingeniero · ${esc(row.origin.ref)}</span>`;
+  const place = state.project.locations?.[row.id];
+  if (!place) return blank;
+  const where = place.line ? `${place.file} · línea ${place.line}` : place.file;
+  const hint = row.evidence ? `${where}\n«${row.evidence}»` : where;
+  return `<span class="origin" title="${esc(hint)}">${esc(place.line ? `${place.file} · L${place.line}` : place.file)}</span>`;
+}
+
 function artifactTable(rows) {
-  return table(["ID", "Artefacto", "Tipo", "Estado", "Revisión"], rows.map((row) =>
-    `<tr><td>${idButton(row.id)}</td><td><button class="text-link title-link" data-action="view-artifact" data-id="${esc(row.id)}">${esc(row.title)}</button></td><td>${esc(row.category || row.kind)}</td><td>${stateTag(row)}</td><td>${row.pending ? tag("Pendiente", "pending") : blank}</td></tr>`), "No hay artefactos para este filtro.");
+  return table(["ID", "Artefacto", "Tipo", "Estado", "Origen", "Revisión"], rows.map((row) =>
+    `<tr><td>${idButton(row.id)}</td><td><button class="text-link title-link" data-action="view-artifact" data-id="${esc(row.id)}">${esc(row.title)}</button></td><td>${esc(row.category || row.kind)}</td><td>${stateTag(row)}</td><td>${originCell(row)}</td><td>${row.pending ? tag("Pendiente", "pending") : blank}</td></tr>`), "No hay artefactos para este filtro.");
 }
 
 function overview() {

@@ -79,3 +79,22 @@ def extract(store, project_id, filename, data):
 
 def summary(source):
     return {key: value for key, value in source.items() if key != "text"}
+
+
+def line_of(text, quote):
+    index = text.find(quote) if quote else -1
+    return text.count("\n", 0, index) + 1 if index >= 0 else None
+
+
+def locations(context):
+    """Archivo y línea de la cita que respalda cada artefacto con origen en una fuente."""
+    result = {}
+    for artifact in context["artifacts"].values():
+        origin = artifact["origin"]
+        source = context["sources"].get(origin["ref"]) if origin["type"] == "fuente" else None
+        if source:
+            result[artifact["id"]] = {
+                "file": source["filename"],
+                "line": line_of(source["text"], artifact.get("evidence")),
+            }
+    return result
