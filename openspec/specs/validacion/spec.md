@@ -7,11 +7,11 @@ Especificación derivada del levantamiento v2 del equipo 6.
 ## Requirements
 
 ### Requirement: RF-VAL-01
-**SHALL** Se evaluará el texto de cada requisito mediante R7, R9, R16, R19 y R26 de INCOSE GtWR v4.
+**SHALL** Se evaluará el texto de cada requisito mediante R7, R9, R16, R19 y R26 de INCOSE GtWR v4 y el patrón de la guía de estilo.
 
 #### Scenario: Verificación de RF-VAL-01
 - **WHEN** se aplica el caso de aceptación de RF-VAL-01
-- **THEN** Diez textos con clasificación conocida producen los resultados esperados.
+- **THEN** Diez textos con clasificación conocida producen los resultados esperados y un requisito sin «el sistema deberá» se señala.
 
 ### Requirement: RF-VAL-02
 **SHALL** Cada incumplimiento léxico mostrará la regla y el fragmento correspondiente.
@@ -35,11 +35,11 @@ Especificación derivada del levantamiento v2 del equipo 6.
 - **THEN** El informe identifica el artefacto y la propiedad afectada.
 
 ### Requirement: RF-VAL-05
-**SHALL** Se marcarán como duplicados los requisitos con igual texto normalizado.
+**SHALL** Se marcarán como duplicados los artefactos del mismo tipo con igual texto normalizado y no se volverán a proponer.
 
 #### Scenario: Verificación de RF-VAL-05
 - **WHEN** se aplica el caso de aceptación de RF-VAL-05
-- **THEN** Variaciones de mayúsculas y puntuación se agrupan como duplicados.
+- **THEN** Variaciones de mayúsculas y puntuación se agrupan como duplicados; una segunda generación sobre la misma entrada no crea copias.
 
 ### Requirement: RF-VAL-06
 **SHALL** Se señalarán pares contradictorios de artefactos aprobados con su motivo.

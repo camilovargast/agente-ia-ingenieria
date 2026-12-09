@@ -38,4 +38,13 @@ ex:LinkShape a sh:NodeShape ;
         }
       }
     """
+  ] ;
+  sh:sparql [
+    sh:message "Un actor no origina requisitos: enlaza la necesidad o la restricción que lo involucra" ;
+    sh:select """
+      PREFIX ex: <urn:ingenieria:>
+      SELECT $this (ex:traces AS ?path) WHERE {
+        $this ex:category "Actor" ; ex:traces ?target .
+      }
+    """
   ] .
