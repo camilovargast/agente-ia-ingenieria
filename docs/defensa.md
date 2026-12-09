@@ -18,3 +18,5 @@ INGENIERIA_DATA="$(mktemp -d)" PORT=8080 ./arrancar
 | 8 | Reiniciar y abrir el mismo proyecto. | Se recuperan fuentes, artefactos, enlaces y versiones. |
 
 Para ensayar la generación de extremo a extremo desde cero, crea un proyecto nuevo, carga `ingenieria/fixtures/acta.md`, analiza las fuentes, aprueba una necesidad y continúa con requisitos, arquitectura y verificación. Para demostrar la generación real, arranca con Copilot configurado y selecciona dicho motor. La prueba de Hermes está en [Integración con Hermes](hermes.md).
+
+En la presentación PechaKucha del 10 de diciembre, la demostración va en las diapositivas 10 a 16 con capturas de estos mismos pasos. Consulta el [guion de la presentación](presentacion-pechakucha.md).

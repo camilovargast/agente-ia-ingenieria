@@ -54,4 +54,4 @@ Tres ajustes complementan la revisión de artefactos. Las demás comprobaciones 
 2. Publicar en el repositorio GitHub del equipo, ejecutar el workflow de backlog, registrar los sprints y sus issues, aplicar las reglas de rama acordadas y conservar una ejecución verde de CI con Docker y el artefacto de distribución.
 3. Ejecutar el experimento con los tres enfoques y revisión humana para medir defectos y tiempos. Los resultados del caso ficticio aportan evidencia de funcionamiento y trazabilidad para la defensa.
 
-[Presentación editable de 10 diapositivas](presentacion-proyecto-6.pptx) · [Guion de defensa](defensa.md) · [Proceso de desarrollo](proceso.md)
+[Presentación PechaKucha de 20 diapositivas](presentacion-proyecto-6.pptx) · [Guion de la presentación](presentacion-pechakucha.md) · [Guion de defensa](defensa.md) · [Proceso de desarrollo](proceso.md)

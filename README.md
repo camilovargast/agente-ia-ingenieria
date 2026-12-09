@@ -25,7 +25,7 @@ Con Docker Compose instalado también se puede ejecutar `docker compose up --bui
 - Aprobar, rechazar, editar y consultar versiones. Revisar reglas INCOSE, validación estructural SHACL, duplicados, contradicciones y sintaxis.
 - Navegar por la matriz necesidad → requisito → arquitectura y prueba. Ver el impacto directo de cambios y exportar Markdown, CSV, modelos y escenarios.
 
-Consulta la [presentación de 10 diapositivas](docs/presentacion-proyecto-6.pptx) y el [guion de defensa](docs/defensa.md). La prueba corta consiste en aprobar `ARQ-004` y `PRU-004`, lo que lleva el indicador inicial de cadenas completas del 75 % al 100 %.
+Consulta la [presentación PechaKucha de 20 diapositivas](docs/presentacion-proyecto-6.pptx), con su [guion y las respuestas a las preguntas de la asignatura](docs/presentacion-pechakucha.md), y el [guion de defensa](docs/defensa.md) para la demostración en directo. La prueba corta consiste en aprobar `ARQ-004` y `PRU-004`, lo que lleva el indicador inicial de cadenas completas del 75 % al 100 %.
 
 ## Generación con IA y Hermes
 

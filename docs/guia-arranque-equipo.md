@@ -97,4 +97,4 @@ unset COPILOT_GITHUB_TOKEN
 
 Para la revisión técnica del equipo, instala Node.js 22 o superior con npm y ejecuta `./pipeline` desde la carpeta del proyecto. El comando ejecuta las pruebas automáticas, valida OpenSpec, genera la documentación técnica y comprueba el arranque desde el paquete construido. Para mantener esa instalación en ejecución, usa `./pipeline --servir`.
 
-El guion de la defensa está en `docs/defensa.md` y la presentación en `docs/presentacion-proyecto-6.pptx`. La [auditoría de la consigna](auditoria-proyecto-final.md) recoge las comprobaciones realizadas y las pendientes.
+El guion de la defensa está en `docs/defensa.md`. La presentación PechaKucha de 20 diapositivas está en `docs/presentacion-proyecto-6.pptx` y su guion, con las respuestas a las preguntas de la asignatura, en `docs/presentacion-pechakucha.md`. La [auditoría de la consigna](auditoria-proyecto-final.md) recoge las comprobaciones realizadas y las pendientes.
