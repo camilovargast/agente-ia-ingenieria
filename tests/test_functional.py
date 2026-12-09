@@ -171,3 +171,16 @@ def test_types_links_and_project_boundaries(client, pid):
         == 404
     )
     assert client.get("/api/projects/ausente").status_code == 404
+
+
+def test_origin_shows_source_file_and_line(client, demo):
+    base = f"/api/projects/{demo}"
+    manual = client.post(
+        base + "/artifacts",
+        json={"kind": "Requisito", "title": "Manual", "text": "El sistema deberá registrar eventos."},
+    ).json()
+    locations = client.get(base).json()["locations"]
+    assert locations["NEC-001"] == {"file": "acta.md", "line": 5}
+    assert locations["REQ-001"] == locations["ARQ-001"] == locations["PRU-001"]
+    assert locations["NEC-004"]["line"] == 8
+    assert manual["id"] not in locations

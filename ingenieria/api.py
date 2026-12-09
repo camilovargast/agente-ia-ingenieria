@@ -66,6 +66,7 @@ def create_app(store=None, with_demo=False):
             **metadata(context),
             "sources": [sources.summary(row) for row in context["sources"].values()],
             "artifacts": list(context["artifacts"].values()),
+            "locations": sources.locations(context),
             "links": context["links"],
             "trace": trace.trace(context),
             "last_review": next(reversed(context["reviews"]), None),

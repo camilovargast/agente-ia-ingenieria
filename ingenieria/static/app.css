@@ -93,6 +93,7 @@ tr:hover td { background: #fbfdfc; }
 .text-link { border: 0; color: var(--accent-dark); background: transparent; padding: 1px 0; font-size: 13px; text-align: left; cursor: pointer; font-weight: 680; }
 .text-link:hover { text-decoration: underline; }
 .title-link { color: var(--ink); }
+.origin { display: inline-block; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; font-size: 12px; }
 .chip { display: inline-flex; align-items: center; white-space: nowrap; width: fit-content; max-width: 100%; padding: 3px 8px; border-radius: 5px; font-size: 11px; font-weight: 690; }
 .neutral { background: #ecf1ee; color: #435c58; }.positive { background: #e2f3e8; color: #275b44; }.pending { background: #f7eed8; color: #795b27; }.danger { background: #f9e9e7; color: #913e3e; }
 .mono { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; }.muted, small { color: var(--muted); }.small, small { font-size: 11px; }.small { margin-top: 4px; }
