@@ -31,11 +31,12 @@ ROLE = {
 
 
 class Proposal(Input):
+    # El esquema se envía en modo estricto: todo campo debe ser obligatorio, aunque admita null.
     ref: str
     title: str = Field(min_length=1, max_length=130)
     text: str = Field(min_length=1, max_length=20000)
-    category: str | None = None
-    evidence: str | None = None
+    category: str | None
+    evidence: str | None
 
 
 class Proposals(Input):
@@ -179,7 +180,7 @@ def offline(selected, phase):
                 f"    Dado que {perspective}\n    Cuando se ejecuta la condición del requisito {key}\n"
                 f"    Entonces se verifica que «{expected}»\n"
             )
-        yield Proposal(ref=key, title=title, text=text)
+        yield Proposal(ref=key, title=title, text=text, category=None, evidence=None)
 
 
 def model_proposals(store, context, selected, phase):
