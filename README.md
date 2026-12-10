@@ -31,7 +31,7 @@ Consulta la [presentación PechaKucha de 20 diapositivas](docs/presentacion-proy
 
 El motor de IA usa el SDK de GitHub Copilot. La dependencia actual se distribuye como `microsoft-copilot-sdk` y se importa como `copilot`. En una terminal donde `COPILOT_GITHUB_TOKEN` contenga una credencial autorizada de Copilot, ejecuta `./arrancar` y selecciona **Copilot · IA generativa** en el Asistente o al revisar contradicciones. `COPILOT_MODEL` permite fijar un modelo ofrecido por la cuenta. Usa fuentes de prueba cuando el proveedor sea externo. Cada propuesta se valida y queda pendiente de una decisión humana. La primera llamada puede descargar el runtime oficial.
 
-La integración local de [Hermes Agent](docs/hermes.md) incluye una skill y un puente que consulta y genera artefactos desde la CLI del repositorio. La prueba de la sesión Hermes requiere su runtime y un modelo configurado. [SDK de GitHub Copilot](https://github.com/github/copilot-sdk)
+La integración local de [Hermes Agent](docs/hermes.md) incluye una skill y un puente que consulta y genera artefactos desde la CLI del repositorio. La sesión Hermes requiere su runtime y un modelo configurado, y se validó con un modelo real el 09/12/2026 (ver la [validación](docs/hermes.md#validación-de-la-integración-real)). [SDK de GitHub Copilot](https://github.com/github/copilot-sdk)
 
 ## CLI y API
 
@@ -48,7 +48,7 @@ El acta incluida ya forma parte del caso precargado. El comando de carga sobre e
 
 ## Verificación y entrega
 
-Con `uv`, Node.js 22+ y npm, un comando comprueba especificaciones OpenSpec, formato, pruebas y cobertura, genera documentación, construye el paquete, lo instala y verifica el despliegue local.
+Con `uv`, Node.js 22+ y npm, un comando comprueba especificaciones OpenSpec, formato, pruebas y cobertura, genera documentación, construye el paquete, lo instala y verifica el despliegue local. No requiere Hermes ni Copilot: las pruebas y la prueba de humo usan el motor `demo`, local y determinista, sin credenciales.
 
 ```sh
 ./pipeline
