@@ -4,7 +4,7 @@ Revisión del 5 de diciembre de 2026 del Proyecto 6, **Asistente de ingeniería 
 
 ## Resultado
 
-El asistente es funcional en modo local con plantillas. Se verificaron la ingesta, el contexto persistente, las seis fases de generación, la revisión, la trazabilidad, las exportaciones y el arranque desde el paquete construido. El cierre completo de la consigna requiere evidencia del modelo real, del contenedor y del trabajo gestionado en una plataforma como GitHub. La práctica añade la sesión Hermes y el experimento comparativo.
+El asistente es funcional en modo local con plantillas. Se verificaron la ingesta, el contexto persistente, las seis fases de generación, la revisión, la trazabilidad, las exportaciones y el arranque desde el paquete construido. El cierre completo de la consigna requiere evidencia del modelo real, del contenedor y del trabajo gestionado en una plataforma como GitHub. La práctica añade la sesión Hermes, ya validada, y el experimento comparativo, pendiente.
 
 | Origen en la consigna | Criterio | Resultado | Evidencia y alcance |
 | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ El asistente es funcional en modo local con plantillas. Se verificaron la ingest
 - **Demostración en Chrome.** Se comprobó la vista inicial al 75 %, el hallazgo R7, la ficha con su fuente, la aprobación de los dos artefactos, el 100 % en la matriz y la descarga de aprobados. Se generó también un diseño y se comprobó el ancho de la pantalla en vista móvil.
 - **Rendimiento.** En esta máquina, la carga de 10 MiB de TXT tardó aproximadamente 0,048 s y el cálculo de indicadores para 1.000 artefactos aproximadamente 0,0005 s. La comparación completa del 40 % de defectos y del 50 % de tiempo sigue prevista en el [protocolo de evaluación](evaluacion.md).
 - **Aislamiento y Copilot.** El contrato simulado verificó que el proveedor recibe entradas del proyecto activo, con exclusión de datos de otro proyecto. Se verificó el arranque del SDK y su instalación en el despliegue limpio con el modo Copilot configurado. No se envió ninguna fuente a un proveedor externo durante esta auditoría.
-- **Hermes.** El comando del [puente de Hermes](hermes.md) devolvió la cobertura esperada. La prueba de la skill dentro de una sesión Hermes con modelo queda pendiente del runtime y su acceso.
+- **Hermes.** El comando del [puente de Hermes](hermes.md) devolvió la cobertura esperada. La sesión Hermes con modelo real cargó la skill, ejecutó el puente y devolvió los mismos indicadores el 09/12/2026 ([validación](hermes.md#validación-de-la-integración-real)).
 
 ## Correcciones aplicadas
 
@@ -50,7 +50,7 @@ Tres ajustes complementan la revisión de artefactos. Las demás comprobaciones 
 
 ## Evidencia para el cierre académico
 
-1. Configurar el acceso a Copilot para el equipo y guardar el resultado de una generación real a partir de una fuente de prueba, desde la propuesta hasta la aprobación y la exportación. Registrar también la respuesta de Hermes si se exige el requisito de la práctica.
+1. Configurar el acceso a Copilot para el equipo y guardar el resultado de una generación real a partir de una fuente de prueba, desde la propuesta hasta la aprobación y la exportación.
 2. Publicar en el repositorio GitHub del equipo, ejecutar el workflow de backlog, registrar los sprints y sus issues, aplicar las reglas de rama acordadas y conservar una ejecución verde de CI con Docker y el artefacto de distribución.
 3. Ejecutar el experimento con los tres enfoques y revisión humana para medir defectos y tiempos. Los resultados del caso ficticio aportan evidencia de funcionamiento y trazabilidad para la defensa.
 
