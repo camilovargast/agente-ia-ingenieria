@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+. ./scripts/uv-local.sh
+sync_runtime
+printf '%s\n' "Abre http://127.0.0.1:${PORT:-8000}"
+exec "$UV_EXE" run --no-sync ingenieria servir --port "${PORT:-8000}" "$@"

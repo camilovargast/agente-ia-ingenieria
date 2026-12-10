@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d22">
+  <title>Asistente de ingeniería</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="#resumen"><span class="brand-mark" aria-hidden="true">⌘</span><span>Asistente<span>de ingeniería</span></span></a>
+      <div class="project-picker"><label for="projects">Proyecto activo</label><select id="projects" aria-label="Proyecto activo"></select><button id="new-project" class="quiet">＋ Nuevo proyecto</button></div>
+      <nav id="nav" aria-label="Secciones del proyecto"></nav>
+      <footer class="sidebar-footer"><span class="live-dot"></span> Espacio local <span>Equipo 6 · UC3M</span></footer>
+    </aside>
+    <main class="workspace">
+      <header class="topbar"><div id="breadcrumb">Proyecto / Resumen</div><div class="top-actions"><span id="provider-badge" class="chip neutral">Modo demo</span><a id="top-export" class="button secondary" hidden>↓ Exportar</a></div></header>
+      <div id="content" aria-busy="true"><div class="empty">Cargando proyecto…</div></div>
+    </main>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title"></h2><button id="modal-close" type="button" class="icon-btn" aria-label="Cerrar">×</button></div><div id="modal-body"></div></dialog>
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

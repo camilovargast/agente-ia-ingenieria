@@ -1,0 +1,42 @@
+name: Construir, verificar y empaquetar
+on:
+  push:
+    branches: [main, develop]
+    tags: ['v*']
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.13.9'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: ./pipeline
+      - name: Verificar despliegue en contenedor
+        run: |
+          docker compose up --build -d --wait
+          uv run --no-sync python scripts/smoke.py http://127.0.0.1:8000
+      - name: Empaquetar repositorio
+        env:
+          GITHUB_REF_TYPE: ${{ github.ref_type }}
+        run: |
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            git switch -c entrega-ci
+          fi
+          ./entrega GRUPO_6-35-58
+      - uses: actions/upload-artifact@v4
+        with:
+          name: entrega-proyecto-6
+          path: |
+            dist/
+            build/

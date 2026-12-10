@@ -1,0 +1,6 @@
+schema: spec-driven
+context: |
+  Proyecto 6 de Digitalización de Ingeniería de Sistemas Complejos, Máster UC3M.
+  Fuente única de requisitos en docs/requisitos_v2.csv. Regenera las especificaciones con
+  uv run --locked python scripts/generar_docs.py. Vincula cada cambio con IDs, ADR y pruebas.
+  El flujo distingue contexto persistente, propuestas, aprobación humana y artefactos exportables.
