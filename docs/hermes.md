@@ -9,8 +9,10 @@ uv sync --locked
 uv run --no-sync ingenieria demo
 hermes skills trust
 hermes skills list
-hermes chat -s ingenieria-ciclo -q 'Consulta los indicadores de invernadero con el puente del asistente y dime el porcentaje de cadenas completas.'
+hermes chat -q 'Carga la skill ingenieria-ciclo del proyecto actual y consulta los indicadores de invernadero mediante scripts/hermes-puente. No modifiques ningún dato.'
 ```
+
+La skill se carga con una instrucción en lenguaje natural: la opción `-s ingenieria-ciclo` devolvió `unknown_skill` en la validación (ver la observación de compatibilidad).
 
 La respuesta esperada en una base precargada es **75 %**, tres cadenas de cuatro. Se puede probar el mismo puente con `./scripts/hermes-puente indicadores invernadero`. `test_hermes_bridge` ejecuta ese comando sobre un contexto de prueba y comprueba su JSON. La prueba interactiva con un modelo de Hermes requiere una instalación configurada.
 

@@ -48,7 +48,7 @@ El acta incluida ya forma parte del caso precargado. El comando de carga sobre e
 
 ## Verificación y entrega
 
-Con `uv`, Node.js 22+ y npm, un comando comprueba especificaciones OpenSpec, formato, pruebas y cobertura, genera documentación, construye el paquete, lo instala y verifica el despliegue local.
+Con `uv`, Node.js 22+ y npm, un comando comprueba especificaciones OpenSpec, formato, pruebas y cobertura, genera documentación, construye el paquete, lo instala y verifica el despliegue local. No requiere Hermes ni Copilot: las pruebas y la prueba de humo usan el motor `demo`, local y determinista, sin credenciales.
 
 ```sh
 ./pipeline
