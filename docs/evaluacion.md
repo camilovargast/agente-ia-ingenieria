@@ -9,6 +9,41 @@ El levantamiento propone un mínimo del 90 % de cadenas completas, un 40 % de re
 3. Conservar requisitos, modelos, pruebas, matriz, tiempos y observaciones. Aplicar las cinco reglas léxicas del prototipo a todos los requisitos. Pedir a un revisor que cuente los defectos adicionales de precisión, completitud o coherencia, con evidencia por cada observación. Deduplicar los defectos ya detectados por las reglas léxicas.
 4. Ejecutar el script de evaluación. Si la referencia tiene cero defectos, la reducción relativa queda indeterminada. Se recomienda registrar los resultados por proyecto para poder repetir el experimento.
 
+## Registro asistido del experimento
+
+`scripts/experimento.py` guarda la evidencia en `experimento/registro/` (cámbialo con `--dir`, que va antes de la orden). No genera ni estima valores: solo registra lo que se mide. Pasos:
+
+1. **Cronometrar** cada fase de cada brazo mientras ocurre. Se admiten varios intervalos por fase (pausas). Si un tiempo se midió aparte, se registra con `manual --segundos`.
+
+   ```sh
+   uv run --locked python scripts/experimento.py tiempo chat generacion inicio
+   uv run --locked python scripts/experimento.py tiempo chat generacion fin
+   uv run --locked python scripts/experimento.py tiempo manual revision manual --segundos 1800
+   ```
+
+2. **Guardar los requisitos** de cada brazo al alcanzar el criterio de aceptación. Del asistente se toman los requisitos aprobados de su `context.json`, con las huellas de sus fuentes. Del chat y del trabajo manual se toma un texto con un requisito por línea, junto con los archivos realmente entregados (`--fuentes`), cuyas huellas calcula el script. Asistente y chat declaran el modelo y la versión.
+
+   ```sh
+   uv run --locked python scripts/experimento.py requisitos asistente data/<id>/context.json --modelo "<modelo y versión>"
+   uv run --locked python scripts/experimento.py requisitos chat requisitos_chat.txt --fuentes fuentes/* --modelo "<modelo y versión>"
+   uv run --locked python scripts/experimento.py requisitos manual requisitos_manual.txt --fuentes fuentes/*
+   ```
+
+3. **Revisión ciega.** `hoja` mezcla los requisitos de los tres brazos con códigos `R-NNN` en `hoja_revision.csv` (separado por `|`) e indica las reglas INCOSE que ya detecta el prototipo, para no contarlas dos veces. La correspondencia con cada brazo queda en `clave.json`, que no debe ver quien revisa. La persona experta rellena `defectos_experto` (entero) y `evidencia` (obligatoria si hay defectos). La hoja no se sobrescribe una vez creada.
+
+   ```sh
+   uv run --locked python scripts/experimento.py hoja
+   ```
+
+4. **Consolidar y evaluar.** `consolidar` comprueba que no queden intervalos abiertos ni requisitos sin revisar, avisa de las fases sin tiempo y escribe `mediciones.json`.
+
+   ```sh
+   uv run --locked python scripts/experimento.py consolidar
+   uv run --locked python scripts/evaluar.py experimento/registro/mediciones.json data/<id>/context.json
+   ```
+
+El informe incluye `RNF-CAL-01` (defectos frente al chat), `hipotesis_defectos_frente_chat_y_manual` (≥ 40 % frente a ambos referentes, como formula la hipótesis 2), `hipotesis_tiempo_frente_chat_y_manual` (≥ 50 %) y `RNF-CAL-02` (cadenas completas). Conviene versionar la carpeta de registro como evidencia de P6-08.
+
 ## Formato de mediciones
 
 `mediciones.json` contiene tres claves `asistente`, `chat` y `manual`. Cada objeto tiene `sha256_fuentes` (lista de huellas), `tiempo_s` (`generacion`, `revision`, `correccion`), y `requisitos` (lista de objetos con `texto` y `defectos_experto`). Los brazos `asistente` y `chat` incluyen el mismo `modelo`. Los segundos de generación manual corresponden a la elaboración inicial.

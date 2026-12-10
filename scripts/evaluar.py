@@ -65,6 +65,10 @@ def evaluate(data, context):
         "criterios": {
             "RNF-CAL-01": None if defect_reduction is None else defect_reduction >= 40,
             "RNF-CAL-02": completeness["percent"] >= 90,
+            "hipotesis_defectos_frente_chat_y_manual": all(
+                row["reduccion_defectos_pct"] is not None and row["reduccion_defectos_pct"] >= 40
+                for row in comparisons.values()
+            ),
             "hipotesis_tiempo_frente_chat_y_manual": all(
                 row["reduccion_tiempo_pct"] >= 50 for row in comparisons.values()
             ),
